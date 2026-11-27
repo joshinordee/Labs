@@ -6,7 +6,7 @@ Stack: Python 3.12, uv, pytest, psycopg 3, PostgreSQL 17 (Docker Compose)
 
 ## Milestones
 
-- [ ] 1. Schema design and integrity
+- [x] 1. Schema design and integrity (32/32 tests pass; knowledge checkpoint pending)
 - [ ] 2. Queries and joins
 - [ ] 3. Indexing and query plans
 - [ ] 4. Transactions and concurrency
@@ -14,24 +14,30 @@ Stack: Python 3.12, uv, pytest, psycopg 3, PostgreSQL 17 (Docker Compose)
 
 ## Current Milestone
 
-Milestone 1: Schema design and integrity (brief: docs/milestone-1.md)
+Milestone 1 complete, answering its knowledge checkpoint. Milestone 2 (Queries and joins) is next and not yet built.
 
 ## Completed Concepts
 
-None yet.
+- Constraints: NOT NULL, UNIQUE, CHECK, PRIMARY/FOREIGN KEY
+- ON DELETE choices (RESTRICT vs CASCADE)
+- Column defaults
 
 ## Known Issues
 
-- db/migrations/001_schema.sql is an intentionally weak stub; `make test-m1` fails until the rules are implemented.
+Review notes on 001_schema.sql, none blocking:
+- `products.stock` is NUMERIC; it should be INTEGER (tests do not catch this yet).
+- Money columns are NUMERIC with no scale; NUMERIC(12, 2) is safer.
+- `order_items` uses UNIQUE instead of a PRIMARY KEY.
+- Foreign-key columns are not indexed (revisit in Milestone 3).
 
 ## Current Focus
 
-Read docs/milestone-1.md and the tests, then complete 001_schema.sql.
+Knowledge checkpoint: why not FLOAT for money; why CASCADE vs RESTRICT per relationship.
 
 ## Last Validation
 
-Scaffold created. Baseline M1 tests verified to fail on the stub.
+Milestone 1: `make test-m1` passed, 32 tests.
 
 ## Next Action
 
-Complete Milestone 1 and run `make test-m1`.
+Answer the checkpoint, then unlock Milestone 2.
