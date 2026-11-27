@@ -5,10 +5,14 @@ from decimal import Decimal
 import psycopg
 
 
-def insert_customer(connection: psycopg.Connection, email: str = "ada@example.com") -> int:
+def insert_customer(
+    connection: psycopg.Connection,
+    email: str = "ada@example.com",
+    name: str = "Ada Lovelace",
+) -> int:
     row = connection.execute(
         "INSERT INTO customers (email, name) VALUES (%s, %s) RETURNING id",
-        (email, "Ada Lovelace"),
+        (email, name),
     ).fetchone()
     assert row is not None
     return row[0]
@@ -19,11 +23,12 @@ def insert_product(
     sku: str = "SKU-1",
     price: Decimal = Decimal("19.99"),
     stock: int = 10,
+    category: str = "gadgets",
 ) -> int:
     row = connection.execute(
         "INSERT INTO products (sku, name, category, price, stock) "
         "VALUES (%s, %s, %s, %s, %s) RETURNING id",
-        (sku, "Widget", "gadgets", price, stock),
+        (sku, "Widget", category, price, stock),
     ).fetchone()
     assert row is not None
     return row[0]

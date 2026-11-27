@@ -31,7 +31,7 @@ Postgres listens on `127.0.0.1:5433` with local-only development credentials (se
 | `make psql` | Open a `psql` shell in the dev database |
 | `make reset-db` | Drop and recreate the dev database's `public` schema, then apply `db/migrations/*.sql` |
 | `make test` | Run all tests |
-| `make test-m1` | Run Milestone 1 tests |
+| `make test-m1` / `make test-m2` | Run one milestone's tests |
 | `make lint` / `make format` | Ruff check and format |
 | `make clean` | **Destructive:** stop Postgres and delete its data volume |
 
@@ -104,6 +104,6 @@ sequenceDiagram
 ```
 db/migrations/   SQL schema files, applied in filename order
 docs/            concept notes and milestone briefs
-src/shopledger/  config, connection helper, migration runner (more modules arrive with later milestones)
+src/shopledger/  config, connection helper, migration runner, models, reports (more modules arrive with later milestones)
 tests/           acceptance tests per milestone
 ```

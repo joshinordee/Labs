@@ -6,15 +6,15 @@ Stack: Python 3.12, uv, pytest, psycopg 3, PostgreSQL 17 (Docker Compose)
 
 ## Milestones
 
-- [x] 1. Schema design and integrity (32/32 tests pass; knowledge checkpoint pending)
-- [ ] 2. Queries and joins
+- [x] 1. Schema design and integrity (32/32 tests pass; checkpoint done)
+- [ ] 2. Queries and joins (brief: docs/milestone-2.md)
 - [ ] 3. Indexing and query plans
 - [ ] 4. Transactions and concurrency
 - [ ] 5. Final integration: idempotent checkout under failure
 
 ## Current Milestone
 
-Milestone 1 complete, answering its knowledge checkpoint. Milestone 2 (Queries and joins) is next and not yet built.
+Milestone 2: Queries and joins (src/shopledger/reports.py, `make test-m2`)
 
 ## Completed Concepts
 
@@ -32,12 +32,12 @@ Review notes on 001_schema.sql, none blocking:
 
 ## Current Focus
 
-Knowledge checkpoint: why not FLOAT for money; why CASCADE vs RESTRICT per relationship.
+Read docs/milestone-2.md, then implement the four report queries in reports.py.
 
 ## Last Validation
 
-Milestone 1: `make test-m1` passed, 32 tests.
+Milestone 1: `make test-m1` passed, 32 tests. Milestone 1 checkpoint answered (float precision, CASCADE vs RESTRICT).
 
 ## Next Action
 
-Answer the checkpoint, then unlock Milestone 2.
+Implement Milestone 2 and run `make test-m2`.

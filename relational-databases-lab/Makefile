@@ -1,4 +1,4 @@
-.PHONY: setup start stop logs psql reset-db test test-m1 lint format clean
+.PHONY: setup start stop logs psql reset-db test test-m1 test-m2 lint format clean
 
 setup:
 	uv sync
@@ -27,6 +27,9 @@ test:
 
 test-m1:
 	uv run pytest tests/test_m1_schema.py
+
+test-m2:
+	uv run pytest tests/test_m2_reports.py
 
 lint:
 	uv run ruff check
