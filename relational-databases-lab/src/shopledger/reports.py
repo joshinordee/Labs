@@ -35,7 +35,17 @@ def fetch_all[RowType](
 
 
 def find_customers_without_orders(connection: psycopg.Connection) -> list[Customer]:
-    raise NotImplementedError("TODO(M2): write the query, then run it with fetch_all")
+    with connection.cursor(row_factory=class_row(Customer)) as cur:
+        cur.execute(
+            '''
+            SELECT c.id, c.name, c.email
+            FROM customers c
+            LEFT JOIN orders o ON c.id = o.customer_id
+            WHERE o.id IS NULL
+            ORDER BY o.customer_id
+            '''
+        )
+        return cur.fetchall()
 
 
 def monthly_revenue(
