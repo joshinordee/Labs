@@ -1,0 +1,23 @@
+services:
+  rabbitmq:
+    # The -management variant adds the web UI on port 15672.
+    image: rabbitmq:4-management
+    environment:
+      # Local-only development credentials. RabbitMQ's built-in `guest` user only
+      # accepts loopback connections, which Docker port forwarding is not, so we
+      # create our own user. Both ports below are bound to 127.0.0.1.
+      RABBITMQ_DEFAULT_USER: mailroom
+      RABBITMQ_DEFAULT_PASS: mailroom
+    ports:
+      - "127.0.0.1:${RABBITMQ_PORT:-5672}:5672"
+      - "127.0.0.1:${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+volumes:
+  rabbitmq-data:
