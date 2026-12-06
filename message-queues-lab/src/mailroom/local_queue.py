@@ -7,7 +7,7 @@ in this process's memory.
 import queue
 from dataclasses import dataclass, field
 
-from mailroom.email_provider import FakeEmailProvider
+from mailroom.email_provider import FakeEmailProvider, EmailProviderError
 from mailroom.models import EmailJob
 
 
@@ -44,5 +44,22 @@ def run_email_worker(email_jobs: EmailJobQueue, email_provider: FakeEmailProvide
       `failed_job_ids` and keep going. One bad job must not stop the worker.
     - Return the report once a StopWorker is taken off the queue.
     """
-    # TODO(Milestone 1): implement the worker loop.
-    raise NotImplementedError("Milestone 1: implement run_email_worker")
+    report = WorkerReport()
+    while True:
+        job = email_jobs.get()
+
+        if job is STOP_WORKER:
+            break
+
+        try:
+            email_provider.send(
+                job.recipient,
+                job.template,
+                job.order_id
+            )
+        except EmailProviderError:
+            report.failed_job_ids.append(job.job_id)
+        else:
+            report.sent_job_ids.append(job.job_id)
+
+    return report

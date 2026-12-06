@@ -6,7 +6,7 @@ Stack: Python 3.12, uv, pytest, pika, RabbitMQ 4 (Docker Compose)
 
 ## Milestones
 
-- [ ] 1. Why queues: in-process producer and consumer (brief: docs/milestone-1.md)
+- [x] 1. Why queues: in-process producer and consumer (brief: docs/milestone-1.md)
 - [ ] 2. RabbitMQ basics: durable publish and consume
 - [ ] 3. Acknowledgements and crash safety (debug an auto-ack worker)
 - [ ] 4. Retries, poison messages, and a dead-letter queue
@@ -14,11 +14,14 @@ Stack: Python 3.12, uv, pytest, pika, RabbitMQ 4 (Docker Compose)
 
 ## Current Milestone
 
-Milestone 1: Why queues (src/mailroom/checkout.py, src/mailroom/local_queue.py, `make test-m1`)
+Milestone 1 knowledge checkpoint (tests pass), then Milestone 2: RabbitMQ basics.
 
 ## Completed Concepts
 
-None yet.
+- Producer/consumer split: enqueueing records intent, a worker does the slow work later
+- Blocking `queue.Queue.get()` and a sentinel (`StopWorker`) to end a worker loop
+- Failed sends are exceptions to catch per job, so one bad job does not stop the worker
+- Reports identify jobs by `job_id`, not by copying the whole message
 
 ## Known Issues
 
@@ -27,14 +30,13 @@ None yet.
 
 ## Current Focus
 
-Read docs/concepts.md and docs/milestone-1.md, then implement `place_order_async` and
-`run_email_worker`.
+Answer the Milestone 1 checkpoint questions: a crash between saving the order and
+enqueueing the job, and what happens to queued jobs when the process dies.
 
 ## Last Validation
 
-Scaffold: `make test-m1` shows 2 baseline tests passing and 9 Milestone 1 tests failing on
-the TODO stubs (expected). RabbitMQ starts healthy via `make start`.
+Milestone 1: all 11 tests pass and ruff is clean.
 
 ## Next Action
 
-Implement Milestone 1 and run `make test-m1`, then `make demo-m1`.
+Finish the checkpoint, run `make demo-m1`, then start Milestone 2.

@@ -58,5 +58,6 @@ def place_order_async(order: Order, order_store: OrderStore, email_jobs: EmailJo
     - Enqueue exactly one order-confirmation EmailJob for it.
     - Return without waiting for the email to be sent, and without touching the provider.
     """
-    # TODO(Milestone 1): implement asynchronous checkout.
-    raise NotImplementedError("Milestone 1: implement place_order_async")
+    order_store.save(order)
+    email_job = build_confirmation_email_job(order)
+    email_jobs.put(email_job)
