@@ -7,7 +7,7 @@ in this process's memory.
 import queue
 from dataclasses import dataclass, field
 
-from mailroom.email_provider import FakeEmailProvider, EmailProviderError
+from mailroom.email_provider import EmailProviderError, FakeEmailProvider
 from mailroom.models import EmailJob
 
 
@@ -52,11 +52,7 @@ def run_email_worker(email_jobs: EmailJobQueue, email_provider: FakeEmailProvide
             break
 
         try:
-            email_provider.send(
-                job.recipient,
-                job.template,
-                job.order_id
-            )
+            email_provider.send(job.recipient, job.template, job.order_id)
         except EmailProviderError:
             report.failed_job_ids.append(job.job_id)
         else:

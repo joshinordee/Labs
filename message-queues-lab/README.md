@@ -37,6 +37,7 @@ make ui                    # management UI at http://localhost:15672 (mailroom /
 | `make ui` | Open the RabbitMQ management UI |
 | `make test` | Run every test |
 | `make test-m1` | Run the Milestone 1 tests |
+| `make test-m2` | Run the Milestone 2 tests (needs `make start`; restarts the broker once) |
 | `make demo-m1` | Compare synchronous and queued checkout timings |
 | `make lint` / `make format` | Ruff lint and format |
 | `make clean` | **Destructive:** stop RabbitMQ and delete its data volume (code is untouched) |
@@ -47,6 +48,7 @@ make ui                    # management UI at http://localhost:15672 (mailroom /
 src/mailroom/
 ├── checkout.py        producer: the shop's checkout step
 ├── local_queue.py     Milestone 1: in-process queue and worker
+├── rabbitmq_queue.py  Milestone 2: publish and consume EmailJobs on RabbitMQ
 ├── email_provider.py  fake third-party email API (slow, can fail)
 ├── models.py          Order and EmailJob
 ├── config.py          RabbitMQ settings from environment variables

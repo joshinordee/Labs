@@ -1,4 +1,4 @@
-.PHONY: setup start stop status logs ui test test-m1 demo-m1 lint format clean
+.PHONY: setup start stop status logs ui test test-m1 test-m2 demo-m1 lint format clean
 
 setup:
 	uv sync
@@ -26,6 +26,10 @@ test:
 
 test-m1:
 	uv run pytest tests/test_m1_local_queue.py
+
+# Needs the broker running (`make start`). One test restarts the RabbitMQ container.
+test-m2:
+	uv run pytest tests/test_m2_rabbitmq.py
 
 demo-m1:
 	uv run python -m mailroom.demo_local
